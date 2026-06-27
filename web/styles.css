@@ -1,0 +1,205 @@
+/* =========================================
+   1. GLOBAL VARIABLES 
+   Defining colors here makes it easy to change the theme later 
+========================================= */
+:root {
+    --primary: #764ba2;      /* Purple - matches Student Dashboard */
+    --secondary: #4facfe;    /* Blue - matches UI highlights */
+    --accent: #d81b60;       /* Pink/Red - for alerts/badges */
+    --success: #2e7d32;      /* Green - for confirmed badges */
+    --error: #e74c3c;        /* Red - for error messages */
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --white: #ffffff;
+    --bg-light: #f8faff;     /* Soft background color */
+
+    /* Appointment Page Specific Variables */
+    --apt-bg: #edf2f9;
+    --apt-muted: #6b7280;
+    --apt-border: #e5e7eb;
+}
+
+/* =========================================
+   2. RESET 
+   Removes browser defaults for consistent spacing 
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* =========================================
+   3. MARQUEE ANIMATION 
+========================================= */
+.marquee-container {
+    background: #333;
+    color: white;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(-100%, 0);
+    }
+}
+
+/* =========================================
+   4. HEADER & NAV (Landing Page)
+========================================= */
+header {
+    background: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+.logo-img {
+    height: 60px;
+    margin-right: 12px;
+}
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+.logo-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+.logo-subtext {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+.login-btn {
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    color: white !important;
+    padding: 0.7rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+}
+
+/* =========================================
+   5. HERO SECTION (Landing Page)
+========================================= */
+.hero {
+    max-width: 1200px;
+    margin: 4rem auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(118, 75, 162, 0.2);
+}
+
+/* =========================================
+   6. SERVICES GRID (Landing Page)
+========================================= */
+.services {
+    background: white;
+    padding: 5rem 2rem;
+}
+
+.service-grid {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    padding: 2.5rem;
+    border-radius: 20px;
+    background: var(--bg-light);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    background: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.service-card i {
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   7. FOOTER 
+========================================= */
+footer {
+    padding: 3rem;
+    text-align: center;
+    background: #f1f1f1;
+    color: var(--text-light);
+}
+
+.footer-links a {
+    color: var(--primary);
+    text-decoration: none;
+}
